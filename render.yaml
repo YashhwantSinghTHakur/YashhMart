@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: yashhmart
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm install --omit=dev --no-audit && npm test
+    startCommand: node start.js
+    healthCheckPath: /health
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: OWNER_PASSWORD
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: yashhmart-orders
+          property: connectionString
+databases:
+  - name: yashhmart-orders
+    region: singapore
+    plan: free
+    ipAllowList: []
